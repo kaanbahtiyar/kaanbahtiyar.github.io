@@ -50,7 +50,7 @@
 
     <section class="proj-sec">
       <h2>Method</h2>
-      <p>Runout makes the tool center trace a small circle around the spindle axis at the spindle frequency. The proposed compensation adds a counteracting micro-circular trajectory to the nominal toolpath, commanded through the X and Y feed drives in the 5 kHz position loop.</p>
+      <p>Runout makes the tool center trace a small circle around the spindle axis at the spindle frequency. The proposed compensation adds a counteracting micro-circular trajectory to the nominal toolpath, commanded through the X and Y feed drives in their position loops.</p>
       <p>The feed-drive dynamics distort the injected motion, and the runout itself (its magnitude and its angular position on the spindle) is unknown. The amplitude and phase of the compensation are therefore tuned on the machine, using force or accelerometer measurements, by minimizing the spindle-frequency component that runout produces. The tuning problem is convex and is solved with Newton-type updates, so it has a single optimum and converges quickly and repeatably.</p>
     </section>
 
