@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harmonic disturbance cancellation in the spindle drive, Kaan Bahtiyar</title>
-<meta name="description" content="Adaptive feedforward compensation of spindle speed ripple in low-speed milling through the CNC's spindle override. Ripple at the tooth-passing frequency reduced from 11.8 to 0.47 rpm (96%) within about 15 spindle revolutions.">
+<meta name="description" content="Adaptive compensation of spindle speed ripple in low-speed milling. Ripple at the tooth-passing frequency reduced by 96%, from 11.8 to 0.47 rpm.">
 <meta property="og:title" content="Harmonic disturbance cancellation in the spindle drive, Kaan Bahtiyar">
-<meta property="og:description" content="Adaptive feedforward compensation of spindle speed ripple in low-speed milling through the CNC's spindle override. Ripple at the tooth-passing frequency reduced from 11.8 to 0.47 rpm (96%) within about 15 spindle revolutions.">
+<meta property="og:description" content="Adaptive compensation of spindle speed ripple in low-speed milling. Ripple at the tooth-passing frequency reduced by 96%, from 11.8 to 0.47 rpm.">
 <meta property="og:image" content="/images/profilekaan.png">
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="icon" href="/images/favicon.ico">
@@ -31,7 +31,7 @@
   <header class="proj-head">
     <h1>Harmonic disturbance cancellation in the spindle drive</h1>
     <p class="kicker">Spindle speed ripple compensation through the spindle override</p>
-    <p class="proj-lede">In low-speed milling, the cutting torque of each tooth loads the spindle and makes its speed fluctuate. This speed ripple varies the cutting speed, and it becomes a synchronization error when other axes follow the spindle, as in gear hobbing. I developed an adaptive feedforward compensator that cancels the ripple through the CNC's standard spindle override, using only the measured spindle speed and without access to the drive's internal loops.</p>
+    <p class="proj-lede">In low-speed milling, the cutting torque of each tooth loads the spindle and makes its speed fluctuate. This speed ripple varies the cutting speed, and it becomes a synchronization error when other axes follow the spindle, as in gear hobbing. I developed an adaptive feedforward compensator that cancels the ripple through the CNC's standard spindle override, without access to the drive's internal loops.</p>
     <div class="tags">
       <span class="method">Adaptive feedforward control</span>
       <span class="method">Periodic disturbance rejection</span>
@@ -39,19 +39,19 @@
     </div>
   </header>
 
-  <p class="idea"><strong>Idea:</strong> A <em>sinusoidal command</em> through the spindle override cancels the speed ripple, and its amplitude and phase are learned during the cut.</p>
+  <p class="idea"><strong>Idea:</strong> The speed ripple repeats with <em>every tooth</em>, so the machine can learn to cancel it <em>during the cut</em>.</p>
 
   <figure class="media">
     <video data-inview controls loop muted playsinline preload="metadata" src="/assets/video/spindle_ripple.mp4" poster="/assets/video/spindle_ripple.jpg" aria-label="Animation of spindle speed ripple compensation: with compensation off, the cutting torque of each tooth makes the spindle speed fluctuate; with compensation on, a command through the spindle override cancels the ripple."></video>
-    <figcaption>Working principle (simulated and normalized, with the speed ripple exaggerated). The cutting torque of each tooth slows the spindle down, and the speed recovers between teeth. With compensation on, the spindle override adds a speed command locked to the spindle angle, and tunes its amplitude and phase until the speed stays almost constant.</figcaption>
+    <figcaption>Working principle (simulated and normalized, with the speed ripple exaggerated). The cutting torque of each tooth slows the spindle down, and the speed recovers between teeth. With compensation on, the machine learns a speed command that keeps the spindle speed almost constant.</figcaption>
   </figure>
 
   <div class="cols">
 
     <section class="proj-sec">
       <h2>Method</h2>
-      <p>At low spindle speeds, the tooth-passing frequency and its harmonics fall near the bandwidth of the spindle speed loop, where the ripple is neither rejected by the controller nor filtered by the spindle inertia. Its amplitude and phase follow the cutting torque, so they change with the depth of cut, the feed and the radial immersion. In my tests, the phase rotated by up to 130°, which means that a compensation tuned for one cut can amplify the ripple in another.</p>
-      <p>The proposed compensator measures the ripple over one spindle revolution, as a function of the spindle angle, and adds sinusoidal speed commands at the tooth-passing frequency and its second harmonic. The amplitude and phase of each command are tuned on the machine with Newton-type updates. A single small test command during the cut identifies the drive's response, so neither a cutting-force model nor a drive model is needed.</p>
+      <p>The ripple depends on the cut. A new depth, feed or milling direction changes it, so a compensation tuned for one cut can make the ripple of another cut worse.</p>
+      <p>The proposed compensator learns from the measured spindle speed while the machine cuts, and updates itself when the cut changes. It needs neither a cutting-force model nor a drive model.</p>
     </section>
 
     <section class="proj-sec">
@@ -63,26 +63,20 @@
           <span class="stat-sub">11.8 &rarr; 0.47 rpm at the tooth-passing frequency</span>
         </div>
         <div class="stat">
-          <span class="stat-num">92%</span>
-          <span class="stat-desc">lower spindle angle error</span>
-          <span class="stat-sub">1.14 &rarr; 0.09° peak to peak</span>
-        </div>
-        <div class="stat">
           <span class="stat-num">8</span>
           <span class="stat-desc">revolutions to adapt to a new cut</span>
           <span class="stat-sub">1.6 s, ripple below 3 rpm</span>
         </div>
       </div>
-      <p>Measured in steel-alloy milling at 300 rpm on a 3-axis CNC, and validated in down- and up-milling and at 450 rpm. The first convergence takes about 15 spindle revolutions.</p>
-      <p>In a follow-up test, the milling direction, radial immersion, axial depth and feed all change between two passes. The compensator finds the new command by itself. In the second pass, the ripple settles at 0.3 rpm, compared with 16.8 rpm without compensation.</p>
-      <p>The override updates every 10 ms, so harmonics above 50&nbsp;Hz are not compensated.</p>
+      <p>Measured in steel-alloy milling on a 3-axis CNC.</p>
+      <p>In a follow-up test, the milling direction, depth of cut and feed all change between two passes, and the compensator adapts by itself. In the second pass, the ripple settles at 0.3 rpm, compared with 16.8 rpm without compensation.</p>
     </section>
 
   </div>
 
   <figure class="media w-1130">
     <img src="/images/projects/ripple_result.png" alt="Measured spindle speed over an 80 second test with a down-milling pass and an up-milling pass, with the adaptive compensation and without compensation, and three zooms of four spindle revolutions. The ripple is 17.0 rpm before the compensation is switched on, 0.8 rpm after it converges in down-milling, and 0.3 rpm in up-milling, compared with 16.4 and 16.8 rpm without compensation." loading="lazy">
-    <figcaption>Measured spindle speed at 300 rpm when every cutting condition changes between two passes, with the adaptive compensation (blue) and without compensation (black). The labels give the radial immersion, axial depth and feed of each pass. The ripple is the amplitude at the tooth-passing frequency.</figcaption>
+    <figcaption>Measured spindle speed with the adaptive compensation (blue) and without compensation (black). All cutting conditions change between the two passes. The ripple is the amplitude at the tooth-passing frequency.</figcaption>
   </figure>
 
   <div class="cols">
@@ -99,7 +93,7 @@
 
     <section class="proj-sec">
       <h2>Testbed and collaborators</h2>
-      <p>3-axis CNC machine tool, spindle drive speed and torque signals, fiber-optic sensor, spindle override via PLC, dSPACE real-time I/O.</p>
+      <p>3-axis CNC machine tool, spindle speed measurement, dSPACE real-time I/O.</p>
       <div class="collab">
         <a href="https://scholar.google.com/citations?user=SGQqZeUAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener">Dr. Burak Sencer (advisor)</a>
       </div>

@@ -33,8 +33,7 @@
     <p class="kicker">Iterative auto-tuning of an inertial damper's feedback and feedforward control</p>
     <p class="proj-lede">Rapid point-to-point motions excite a machine's structural resonances, and the residual vibration delays settling (move-and-settle time). An active inertial damper mounted on the moving table suppresses this vibration. I developed data-driven feedback and feedforward controllers for the damper that tune themselves from measured data within its stroke and force limits, without access to the machine's controller.</p>
     <div class="tags">
-      <span class="method">Constrained quadratic programming (QP)</span>
-      <span class="method">Model-based iterative feedback tuning (IFT)</span>
+      <span class="method">Data-driven auto-tuning</span>
       <span class="method">Iterative learning control (ILC)</span>
       <span>CIRP Annals</span>
       <span>Paper under review</span>
@@ -60,9 +59,8 @@
 
     <section class="proj-sec">
       <h2>Auto-tuned feedback</h2>
-      <p class="idea"><strong>Idea:</strong> Split the filter into <em>many narrow bands</em>, and let the measured vibration choose the bands and their gains.</p>
-      <p>Velocity feedback turns the measured vibration of the table into a damping force. Its band-pass filter and gain decide how much of the damper's stroke and force is used, and tuning them by hand becomes cumbersome when the machine has more than one mode. I replaced the single filter with a bank of band-pass filters, each with its own gain, and formulated the tuning as a constrained quadratic program. The program is solved after each repetition of a task, using the vibration measured in that run. It selects the active bands and their gains automatically and keeps the damper within its stroke and force limits.</p>
-      <p>Once tuned, the controller also works for other tasks: on a move that it was not tuned on, it still settled 7 to 20% faster with about 70% less stroke. Compared with conventional single-band feedback on the feed-drive testbed, auto-tuning yields:</p>
+      <p class="idea"><strong>Idea:</strong> Every run shows how much vibration is left, so let the damper <em>tune itself</em> from run to run.</p>
+      <p>Feedback control turns the measured vibration of the table into a damping force. How well it works depends on its tuning, which is usually done by hand and must respect the damper's limited stroke and force. I developed a feedback controller that tunes itself from the vibration measured while the machine repeats its task. Once tuned, it also works for other motions. Compared with conventional tuning on the feed-drive testbed, it yields:</p>
       <div class="stats">
         <div class="stat">
           <span class="stat-num">70%</span>
@@ -82,8 +80,7 @@
     <section class="proj-sec">
       <h2>Learned feedforward</h2>
       <p class="idea"><strong>Idea:</strong> The same vibration repeats in every run, so learn a force that moves the damper <em>before the vibration starts</em>.</p>
-      <p>Feedback reacts only after vibration appears, so it cannot remove the first swing. For repeating tasks, such as machining, welding and material handling, I developed a feedforward controller that moves the damper before the table reaches its set point. The force profile is learned with iterative learning control from the vibration measured over repeated runs, within the damper's stroke and force limits.</p>
-      <p>The profile is built from B-splines, and only the control points that matter are kept (13 of 500 in the experiments), so the method scales to long tasks. Between runs, the damper model is corrected from the measured change in the error, which keeps the learning steady when an unmodeled mode is excited. The feedforward can run on its own or together with the auto-tuned feedback. Added to the feedback, it yields the following, compared with feedback alone:</p>
+      <p>Feedback reacts only after vibration appears, so it cannot remove the first swing. For repeating tasks, such as machining, welding and material handling, I developed a feedforward controller that moves the damper just before the vibration starts. Its force is learned over repeated runs, within the damper's stroke and force limits. Compared with feedback alone, adding the learned feedforward yields:</p>
       <div class="stats">
         <div class="stat">
           <span class="stat-num">90%</span>
