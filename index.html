@@ -125,9 +125,9 @@
           <div class="half">
             <div class="body">
               <h4>Auto-tuned feedback</h4>
-              <p>The velocity-feedback controller selects its own frequency bands and gains from the measured vibration, by solving a constrained quadratic program each time the machine repeats a task.</p>
+              <p>The feedback controller tunes itself from the vibration measured while the machine repeats its task, within the damper's stroke and force limits.</p>
               <div class="tags">
-                <span class="method">Model-based iterative feedback tuning (IFT)</span>
+                <span class="method">Data-driven auto-tuning</span>
                 <span>Paper under review</span>
               </div>
             </div>
@@ -269,7 +269,7 @@
         <div class="body">
           <h3>Harmonic disturbance cancellation in the spindle drive</h3>
           <p class="kicker">Spindle speed ripple compensation through the spindle override</p>
-          <p>Sinusoidal speed commands cancel the speed ripple that the cutting torque causes in low-speed milling, and are tuned online from the measured spindle speed.</p>
+          <p>An adaptive compensator learns, during the cut, to cancel the speed ripple that the cutting torque causes in low-speed milling.</p>
           <div class="tags">
             <span class="method">Adaptive feedforward control</span>
             <span>Paper under review</span>
