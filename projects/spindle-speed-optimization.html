@@ -10,7 +10,7 @@
 <meta property="og:image" content="/images/profilekaan.png">
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="icon" href="/images/favicon.ico">
-<link rel="stylesheet" href="/assets/style.css?v=20261030">
+<link rel="stylesheet" href="/assets/style.css?v=20261228">
 </head>
 <body class="page-wide">
 
@@ -33,12 +33,14 @@
     <p class="kicker">Model-free extremum-seeking control of spindle speed for chatter mitigation</p>
     <p class="proj-lede">Vibration in milling appears in two forms: chatter, an instability that can scrap the part and damage the tool, and forced vibration, which is stable but still degrades surface quality. I developed a real-time spindle speed controller based on extremum-seeking control, a model-free online optimizer that suppresses both during machining. It plugs into a standard CNC through the spindle-override input, so the machine itself is not modified.</p>
     <div class="tags">
-      <span class="method">Extremum seeking</span>
+      <span class="method">Extremum-seeking control (ESC)</span>
       <span class="method">Model-free online optimization</span>
       <span>CIRP JMST</span>
       <span>ASME MSEC</span>
     </div>
   </header>
+
+  <p class="idea"><strong>Idea:</strong> Treat the measured vibration as a cost, and move the spindle speed <em>in the direction that lowers it</em> while the machine cuts.</p>
 
   <figure class="media w-1130">
     <video data-inview controls loop muted playsinline preload="metadata" src="/assets/video/spindle_speed_control.mp4" poster="/assets/video/spindle_speed_control.jpg" aria-label="Milling test with adaptive spindle speed control: machine footage next to the measured acceleration, spindle speed and cost as chatter is suppressed."></video>
@@ -67,7 +69,7 @@
           <span class="stat-sub">chatter mitigation strategy</span>
         </div>
       </div>
-      <p>Measured in steel-alloy milling on a 3-axis CNC: Starting from an already stable cut, the controller still halved RMS vibration (8 &rarr; 4 m/s²).</p>
+      <p>Measured in steel-alloy milling on a 3-axis CNC. Starting from an already stable cut, the controller still halved RMS vibration (8 &rarr; 4 m/s²).</p>
       <p>The machined aluminum alloy surface before the controller starts and after it converges:</p>
       <figure class="media w-520">
         <img src="/images/projects/sso_surface.jpg" alt="Photos of the machined surface: heavy chatter marks before the controller starts, and a smooth, even finish after it converges." loading="lazy">
@@ -103,7 +105,7 @@
 
     <section class="proj-sec">
       <h2>Testbed and collaborators</h2>
-      <p>3-axis CNC machine tool, accelerometers, dynamometer, spindle override via PLC, MATLAB/Simulink real-time, dSPACE real-time I/O</p>
+      <p>3-axis CNC machine tool, accelerometers, dynamometer, spindle override via PLC, dSPACE real-time I/O, MATLAB/Simulink real-time.</p>
       <div class="collab">
         <a href="https://scholar.google.com/citations?user=SGQqZeUAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener">Dr. Burak Sencer (advisor)</a>
       </div>

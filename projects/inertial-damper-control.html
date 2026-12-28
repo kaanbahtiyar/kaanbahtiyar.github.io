@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Active vibration damping for fast positioning, Kaan Bahtiyar</title>
-<meta name="description" content="Auto-tuned feedback and learned feedforward control of an active inertial damper. 70% less damper stroke with feedback auto-tuning, and overshoot cut from 35 um to 3.5 um and settling to 2 um made 98% faster with learned feedforward, on a ball-screw feed-drive testbed.">
+<meta name="description" content="Auto-tuned feedback and learned feedforward control of an active inertial damper. 70% less damper stroke with feedback auto-tuning, and peak-to-peak error cut from 35 um to 3.5 um and settling to 2 um made 98% faster with learned feedforward, on a ball-screw feed-drive testbed.">
 <meta property="og:title" content="Active vibration damping for fast positioning, Kaan Bahtiyar">
-<meta property="og:description" content="Auto-tuned feedback and learned feedforward control of an active inertial damper. 70% less damper stroke with feedback auto-tuning, and overshoot cut from 35 um to 3.5 um and settling to 2 um made 98% faster with learned feedforward, on a ball-screw feed-drive testbed.">
+<meta property="og:description" content="Auto-tuned feedback and learned feedforward control of an active inertial damper. 70% less damper stroke with feedback auto-tuning, and peak-to-peak error cut from 35 um to 3.5 um and settling to 2 um made 98% faster with learned feedforward, on a ball-screw feed-drive testbed.">
 <meta property="og:image" content="/images/profilekaan.png">
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="icon" href="/images/favicon.ico">
-<link rel="stylesheet" href="/assets/style.css?v=20261030">
+<link rel="stylesheet" href="/assets/style.css?v=20261228">
 </head>
 <body class="page-wide">
 
@@ -33,10 +33,11 @@
     <p class="kicker">Iterative auto-tuning of an inertial damper's feedback and feedforward control</p>
     <p class="proj-lede">Rapid point-to-point motions excite a machine's structural resonances, and the residual vibration delays settling (move-and-settle time). An active inertial damper mounted on the moving table suppresses this vibration. I developed data-driven feedback and feedforward controllers for the damper that tune themselves from measured data within its stroke and force limits, without access to the machine's controller.</p>
     <div class="tags">
-      <span class="method">Constrained Quadratic Programming (QP)</span>
-      <span class="method">Model-based Iterative Feedback Tuning (IFT)</span>
-      <span class="method">Iterative Learning Control (ILC)</span>
+      <span class="method">Constrained quadratic programming (QP)</span>
+      <span class="method">Model-based iterative feedback tuning (IFT)</span>
+      <span class="method">Iterative learning control (ILC)</span>
       <span>CIRP Annals</span>
+      <span>Paper under review</span>
       <span>Thomas A. Dow Scholarship (ASPE)</span>
     </div>
   </header>
@@ -59,7 +60,9 @@
 
     <section class="proj-sec">
       <h2>Auto-tuned feedback</h2>
-      <p>I considered direct velocity feedback (DVF) control for the damper. For trajectory-induced vibrations, the choice of its band-pass filter and gain is critical, as it directly determines the damper's stroke and force usage, and manual tuning becomes cumbersome when more than one mode is present. I therefore reformulated the tuning of the DVF as a constrained quadratic program. This program is solved iteratively using the vibration of the host structure measured over repetitions of a task, and it automatically selects the passband and gain subject to the damper's stroke and force limits. Once tuned, the controller can also be used for other tasks. Compared with conventional DVF on the feed-drive testbed, auto-tuning yields:</p>
+      <p class="idea"><strong>Idea:</strong> Split the filter into <em>many narrow bands</em>, and let the measured vibration choose the bands and their gains.</p>
+      <p>Velocity feedback turns the measured vibration of the table into a damping force. Its band-pass filter and gain decide how much of the damper's stroke and force is used, and tuning them by hand becomes cumbersome when the machine has more than one mode. I replaced the single filter with a bank of band-pass filters, each with its own gain, and formulated the tuning as a constrained quadratic program. The program is solved after each repetition of a task, using the vibration measured in that run. It selects the active bands and their gains automatically and keeps the damper within its stroke and force limits.</p>
+      <p>Once tuned, the controller also works for other tasks: on a move that it was not tuned on, it still settled 7 to 20% faster with about 70% less stroke. Compared with conventional single-band feedback on the feed-drive testbed, auto-tuning yields:</p>
       <div class="stats">
         <div class="stat">
           <span class="stat-num">70%</span>
@@ -74,17 +77,17 @@
           <span class="stat-desc">learning iterations</span>
         </div>
       </div>
-      <h3>Publications</h3>
-      <p>Manuscript in preparation.</p>
     </section>
 
     <section class="proj-sec">
       <h2>Learned feedforward</h2>
-      <p>Feedback (FB) reacts only after vibration appears, and its gain is limited by the damper's stroke and force, so it cannot fully remove the initial overshoot. For cases where feedback alone is not sufficient, I developed a complementary feedforward (FF) controller for repeating tasks, such as repetitive machining, welding, and material handling. The FF force profile is learned for the specific task by iterative learning control, using the vibration measured over repeated runs, and it counteracts the residual vibration that the FB controller cannot remove. The profile is built from filtered B-splines, of which only an automatically selected sparse set is kept so that the method scales to long tasks, and the damper's stroke and force limits are enforced in each learning update. Combined with the auto-tuned FB and compared to FB-only control, it yields:</p>
+      <p class="idea"><strong>Idea:</strong> The same vibration repeats in every run, so learn a force that moves the damper <em>before the vibration starts</em>.</p>
+      <p>Feedback reacts only after vibration appears, so it cannot remove the first swing. For repeating tasks, such as machining, welding and material handling, I developed a feedforward controller that moves the damper before the table reaches its set point. The force profile is learned with iterative learning control from the vibration measured over repeated runs, within the damper's stroke and force limits.</p>
+      <p>The profile is built from B-splines, and only the control points that matter are kept (13 of 500 in the experiments), so the method scales to long tasks. Between runs, the damper model is corrected from the measured change in the error, which keeps the learning steady when an unmodeled mode is excited. The feedforward can run on its own or together with the auto-tuned feedback. Added to the feedback, it yields the following, compared with feedback alone:</p>
       <div class="stats">
         <div class="stat">
           <span class="stat-num">90%</span>
-          <span class="stat-desc">lower overshoot error</span>
+          <span class="stat-desc">lower peak-to-peak error</span>
           <span class="stat-sub">35 &rarr; 3.5 µm</span>
         </div>
         <div class="stat">
@@ -97,10 +100,21 @@
           <span class="stat-desc">learning iterations</span>
         </div>
       </div>
-      <p>In the CIRP Annals study, where the learned feedforward ran without feedback, the peak positioning error at the motion reversal dropped by 87% (12 &rarr; 1.6 µm) after about 10 iterations.</p>
+      <p>On its own, without feedback (CIRP Annals, 2024), the learned feedforward reduced the peak positioning error at the motion reversal by 87% (12 &rarr; 1.6 µm) after about 10 iterations.</p>
       <p>For this work, I received the <a href="/index.html#adow-scholarship">Thomas A. Dow Student Scholarship</a> at the 39th ASPE Annual Meeting (2024).</p>
-      <h3>Publications</h3>
+    </section>
+
+  </div>
+
+  <div class="cols">
+
+    <section class="proj-sec">
+      <h2>Publications</h2>
       <ul class="papers">
+        <li>
+          <strong>Data-driven control of active inertial dampers for trajectory-induced vibration suppression</strong>
+          <span>Under review</span>
+        </li>
         <li>
           <a href="https://www.sciencedirect.com/science/article/abs/pii/S0007850624000210">Data-driven feedforward control of inertial dampers for accuracy improvement</a>
           <span>CIRP Annals, 2024</span>
@@ -112,17 +126,9 @@
       </ul>
     </section>
 
-  </div>
-
-  <div class="cols">
-
     <section class="proj-sec">
-      <h2>Testbed</h2>
-      <p>Feed-drive testbed, voice-coil and permanent-magnet linear-motor dampers, linear and rotary encoders, accelerometers, capacitive displacement sensors, dSPACE real-time I/O, MATLAB/Simulink real-time control.</p>
-    </section>
-
-    <section class="proj-sec">
-      <h2>Collaborators</h2>
+      <h2>Testbed and collaborators</h2>
+      <p>Feed-drive testbed, voice-coil and permanent-magnet linear-motor dampers, linear and rotary encoders, accelerometers, capacitive displacement sensors, dSPACE real-time I/O, MATLAB/Simulink real-time.</p>
       <div class="collab">
         <a href="https://scholar.google.com/citations?user=SGQqZeUAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener">Dr. Burak Sencer (advisor)</a>
         <a href="https://scholar.google.com/citations?user=9HPn3U8AAAAJ&hl=en&oi=ao" target="_blank" rel="noopener">Dr. Xavier Beudaert</a>

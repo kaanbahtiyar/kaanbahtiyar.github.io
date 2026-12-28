@@ -10,7 +10,7 @@
 <meta property="og:image" content="/images/profilekaan.png">
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="icon" href="/images/favicon.ico">
-<link rel="stylesheet" href="/assets/style.css?v=20261030">
+<link rel="stylesheet" href="/assets/style.css?v=20261228">
 </head>
 <body class="page-wide">
 
@@ -31,7 +31,7 @@
   <header class="proj-head">
     <h1>Feedforward decoupling of cross-axis vibration</h1>
     <p class="kicker">Trajectory pre-filter through the feed drives of a machining center</p>
-    <p class="proj-lede">On a C-frame machining center, a hard acceleration of the table in Y rocks the column, and the rocking shows up as Z vibration at the tool tip even though the Z axis received no command. This is cross-axis coupling, and I cancel it with feedforward decoupling: a small Z-axis command, synchronized with the Y motion, sent through the machine's existing feed drives.</p>
+    <p class="proj-lede">On a C-frame machining center, a hard acceleration of the table in Y rocks the column, and the rocking appears as Z vibration at the tool tip even though the Z axis received no command. I developed a feedforward decoupling controller that cancels this cross-axis vibration with a small Z-axis command, synchronized with the Y motion and sent through the machine's existing feed drives.</p>
     <div class="tags">
       <span class="method">Trajectory pre-filtering</span>
       <span>ICPE 2024</span>
@@ -39,9 +39,11 @@
     </div>
   </header>
 
+  <p class="idea"><strong>Idea:</strong> A small <em>Z-axis command</em>, synchronized with the Y motion, cancels the vibration at the tool tip.</p>
+
   <figure class="media">
     <video data-inview controls loop muted playsinline preload="metadata" src="/assets/video/crossaxis_compensation.mp4" poster="/assets/video/crossaxis_compensation.jpg" aria-label="Animation: Y-axis table moves rock the machine column and vibrate the tool tip in Z. When compensation switches on, the Z-axis feed drive moves the head against the rocking and the tool-tip vibration drops."></video>
-    <figcaption>Working principle, normalized. Each table motion rocks the column. Once compensation is on, the Z-axis feed drive moves the head against the rocking and the tool tip stays almost still.</figcaption>
+    <figcaption>Working principle (normalized). Each table motion rocks the column. With compensation on, the Z-axis feed drive moves the head against the rocking, so the tool tip stays almost still.</figcaption>
   </figure>
 
   <div class="cols">
@@ -68,8 +70,8 @@
   </div>
 
   <figure class="media w-1130">
-    <img src="/images/projects/crossaxis_results.png" alt="Measured results. The Y-axis reference trajectory with its acceleration and deceleration sections, the tuning objective over machine-in-the-loop iterations, and the Z tool-tip displacement and its frequency spectrum in each section, without the pre-filter and with the proposed compensator." loading="lazy">
-    <figcaption>Measured on the machine tool with a laser encoder at the tool tip. Tuning is performed using an accelerometer (laser encoder is for verification). (a) The Y-axis motion. (b) The compensator improves over machine-in-the-loop iterations. (c, e) Z tool-tip displacement in each section, without the pre-filter and with the proposed compensator. (d, f) The same sections in the frequency domain.</figcaption>
+    <img src="/images/projects/crossaxis_results.png" alt="Measured results. The Y-axis reference trajectory with its acceleration and deceleration sections, the tuning objective over machine-in-the-loop iterations, and the Z tool-tip displacement and its frequency spectrum in each section, without and with the pre-filter." loading="lazy">
+    <figcaption>Measured on the machine tool with a laser encoder at the tool tip. The laser encoder is used only for verification, and the tuning uses an accelerometer. (a) The Y-axis motion. (b) The pre-filter improves over machine-in-the-loop iterations. (c, e) Z tool-tip displacement in each section, without and with the pre-filter. (d, f) The same sections in the frequency domain.</figcaption>
   </figure>
 
   <div class="cols">

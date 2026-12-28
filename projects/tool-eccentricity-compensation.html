@@ -10,7 +10,7 @@
 <meta property="og:image" content="/images/profilekaan.png">
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="icon" href="/images/favicon.ico">
-<link rel="stylesheet" href="/assets/style.css?v=20261030">
+<link rel="stylesheet" href="/assets/style.css?v=20261228">
 </head>
 <body class="page-wide">
 
@@ -37,9 +37,11 @@
       <span class="method">Convex optimization</span>
       <span>ASME JMSE</span>
       <span>MM Science</span>
-      <span>Patent pending</span>
+      <span>Patent pending (Mitsubishi Electric)</span>
     </div>
   </header>
+
+  <p class="idea"><strong>Idea:</strong> A coordinated <em>X-Y table motion</em> cancels the effect of the tool runout, and its amplitude and phase are learned on the machine.</p>
 
   <figure class="media">
     <video data-inview controls loop muted playsinline preload="metadata" src="/assets/video/runout_compensation.mp4" poster="/assets/video/runout_compensation.jpg" aria-label="Animation of tool runout compensation: with compensation off the teeth cut unequal chips; with compensation on, the feed drives move the workpiece so every tooth cuts the same chip."></video>
@@ -69,9 +71,9 @@
         </div>
       </div>
       <p>Measured in steel-alloy milling on a 3-axis CNC, and validated with 2-, 3- and 4-tooth cutters across spindle speeds.</p>
-      <figure class="media w-420">
+      <figure class="media w-520">
         <img src="/images/projects/ecc_result.png" alt="Measured cutting force during milling: the force variation drops when the compensation is switched on." loading="lazy">
-        <figcaption>Measured cutting force. The variation drops when compensation switches on.</figcaption>
+        <figcaption>Measured cutting force in the normal and feed directions. The load evens out across the teeth when the compensation switches on.</figcaption>
       </figure>
     </section>
 
@@ -80,7 +82,7 @@
   <div class="cols">
 
     <section class="proj-sec">
-      <h2>Publications and Patents</h2>
+      <h2>Publications and patent</h2>
       <ul class="papers">
         <li>
           <a href="https://asmedigitalcollection.asme.org/manufacturingscience/article/doi/10.1115/1.4071096/1230526/Data-driven-Adaptive-Compensation-of-Tool-Runout">Data-driven adaptive compensation of tool runout in milling via machine tool feed drives</a>
@@ -90,13 +92,16 @@
           <a href="https://www.mmscience.eu/journal/issues/december-2025/articles/hsm2025-44832-adaptive-tool-eccentricity-compensation-using-machine-tool-feed-drives">Adaptive tool eccentricity compensation using machine tool feed drives</a>
           <span>MM Science Journal (HSM2025 Special Issue), 2025</span>
         </li>
+        <li>
+          <a href="https://patents.google.com/patent/US20260316209A1/en">Control device, machine tool system, and method for controlling machine tool</a>
+          <span>U.S. patent application US&nbsp;2026/0316209&nbsp;A1, 2026 (pending). Assignees: Mitsubishi Electric Corp. and Oregon State University</span>
+        </li>
       </ul>
-      <p>Patent pending with an industrial partner.</p>
     </section>
 
     <section class="proj-sec">
       <h2>Testbed and collaborators</h2>
-      <p>3-axis CNC machine tool, dynamometer, accelerometers, fiber-optic sensor, 5 kHz servo position loop, dSPACE real-time I/O, MATLAB/Simulink real-time.</p>
+      <p>3-axis CNC machine tool, dynamometer, accelerometers, fiber-optic sensor, 5&nbsp;kHz servo position loop, dSPACE real-time I/O, MATLAB/Simulink real-time.</p>
       <div class="collab">
         <a href="https://scholar.google.com/citations?user=SGQqZeUAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener">Dr. Burak Sencer (advisor)</a>
         <span>Levent Bozcu</span>
