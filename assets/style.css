@@ -20,6 +20,7 @@ h3{font-size:1.1rem;}
 
 .nav{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line);}
 .nav-in{display:flex; align-items:center; justify-content:space-between; height:60px;}
+.brand,.nav-links a,.btn,.social a,.foot-links a{text-decoration:none;}
 .brand{font-weight:700; font-size:1.05rem; color:var(--ink); display:flex; align-items:center; gap:.55rem;}
 .brand:hover{text-decoration:none;}
 .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);}
@@ -255,7 +256,7 @@ footer{border-top:1px solid var(--line); background:var(--bg-soft); margin-top:1
 .card-media.top img,.card-media.top video{object-position:top;}
 .card.wide .card-media img{padding:.5rem .8rem;}
 
-.card-media.duo{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);}
+.card-media.duo{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); grid-template-rows:minmax(0,1fr);}
 .card-media.duo video{object-fit:cover;}
 .card-media.duo img{border-left:1px solid var(--line);}
 .card-media.soon{background:var(--tint-2); color:var(--faint); font-size:.9rem;}
@@ -292,7 +293,7 @@ footer{border-top:1px solid var(--line); background:var(--bg-soft); margin-top:1
   .split{grid-template-columns:1fr; grid-template-rows:none;}
   .half{display:flex; flex-direction:column; grid-row:auto;}
   .half + .half{border-left:0; border-top:1px solid var(--line);}
-  .card.wide .card-media.duo{grid-template-columns:1fr; height:auto;}
+  .card.wide .card-media.duo{grid-template-columns:1fr; grid-template-rows:auto; height:auto;}
   .card-media.duo video{height:auto; aspect-ratio:16/9;}
   .card-media.duo img{height:auto; border-left:0; border-top:1px solid var(--line);}
 }
@@ -317,6 +318,7 @@ footer{border-top:1px solid var(--line); background:var(--bg-soft); margin-top:1
 .media.w-240{max-width:240px;}
 .media.w-420{max-width:420px;}
 .media.w-520{max-width:520px;}
+.media.w-560{max-width:560px;}
 .media.w-1130{max-width:1130px;}
 .media-row{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,700px); gap:1.6rem; align-items:center; margin:0 0 2rem;}
 .media-row .media{margin:0;}
@@ -360,3 +362,10 @@ footer{border-top:1px solid var(--line); background:var(--bg-soft); margin-top:1
 .theme-cards .card .body p.kicker{font-size:.92rem;}
 .card-kicker{padding:.35rem 1.25rem 0; font-size:.95rem;}
 .proj-head .kicker{font-size:1rem; margin:-.3rem 0 .7rem;}
+
+
+/* the main idea of a project, boxed as on the slides */
+.idea{margin:0 0 1.6rem; padding:.75rem 1.2rem; background:#fff8b3; border:1px solid var(--ink); border-radius:4px; color:var(--ink); font-size:1.08rem; line-height:1.45; text-align:center;}
+.idea strong{color:#be191b; text-decoration:underline; text-underline-offset:.16em;}
+.idea em{color:#be191b; font-weight:600;}
+.proj-sec .idea{margin:0 0 1.1rem; padding:.65rem .95rem; font-size:1rem; color:var(--ink);}
