@@ -10,7 +10,7 @@
 <meta property="og:image" content="/images/profilekaan.png">
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="icon" href="/images/favicon.ico">
-<link rel="stylesheet" href="/assets/style.css?v=20261030">
+<link rel="stylesheet" href="/assets/style.css?v=20261228">
 </head>
 <body class="page-wide">
 
@@ -29,6 +29,30 @@
   <h1 class="page-title">Publications</h1>
 
   <p class="page-lede">Also on <a href="https://scholar.google.com/citations?user=C0g9DXQAAAAJ&hl=en">Google Scholar</a>.</p>
+
+  <h2 class="pubgroup">Under Review</h2>
+
+  <ul class="publist">
+
+    <li class="pub">
+      <span class="t">Data-driven control of active inertial dampers for trajectory-induced vibration suppression</span>
+      <div class="meta">Under review</div>
+      <p class="sum">A self-tuning feedback and feedforward controller for active inertial dampers that needs no access to the machine's controller. In experiments, the feedback used about 70% less damper stroke than conventional tuning, and the learned feedforward cut the settling time from 29.7 to 0.6 ms.</p>
+      <div class="foot">
+        <a class="proj" href="/projects/inertial-damper-control.html">Active vibration damping for fast positioning</a>
+      </div>
+    </li>
+
+    <li class="pub">
+      <span class="t">Data-driven feedforward harmonic cancellation of spindle speed ripple in low-speed milling</span>
+      <div class="meta">Under review</div>
+      <p class="sum">An adaptive compensator that cancels the spindle speed ripple caused by the cutting torque, through the CNC's standard spindle override and from the measured spindle speed alone. In experiments, the ripple at the tooth-passing frequency dropped by 96% within about 15 spindle revolutions.</p>
+      <div class="foot">
+        <a class="proj" href="/projects/spindle-speed-ripple-compensation.html">Harmonic disturbance cancellation in the spindle drive</a>
+      </div>
+    </li>
+
+  </ul>
 
   <h2 class="pubgroup">Journal Articles</h2>
 
@@ -55,7 +79,7 @@
     <li class="pub">
       <a class="t" href="https://www.sciencedirect.com/science/article/abs/pii/S0007850624000210">Data-driven feedforward control of inertial dampers for accuracy improvement</a>
       <div class="meta">CIRP Annals &middot; 2024</div>
-      <p class="sum">A pre-scheduled feedforward control signal, learned over repetitive tasks within actuator stroke/force limits, that assists an inertial damper's feedback loop. In experiments, the peak positioning error dropped by 87% (12 → 1.6 µm).</p>
+      <p class="sum">A pre-scheduled feedforward control signal, learned over repetitive tasks within actuator stroke/force limits, that drives an inertial damper without a feedback loop. In experiments, the peak positioning error dropped by 87% (12 → 1.6 µm).</p>
       <div class="foot">
         <a class="proj" href="/projects/inertial-damper-control.html">Active vibration damping for fast positioning</a>
       </div>

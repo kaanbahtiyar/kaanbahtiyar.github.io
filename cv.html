@@ -10,7 +10,7 @@
 <meta property="og:image" content="/images/profilekaan.png">
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="icon" href="/images/favicon.ico">
-<link rel="stylesheet" href="/assets/style.css?v=20261030">
+<link rel="stylesheet" href="/assets/style.css?v=20261228">
 <style>
 /* CV-only additions. Move these to /assets/style.css if you prefer. */
 .cv .res-groups{display:flex; flex-wrap:wrap; gap:1rem 1.8rem; margin:.9rem 0 0;}
@@ -42,7 +42,7 @@
   </div>
 </div></nav>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="medal" viewBox="0 0 24 24"><polygon points="8,3 11,3 12.6,11 9.2,12" fill="#8fcdd9"/><polygon points="16,3 13,3 11.4,11 14.8,12" fill="#8fcdd9"/><circle cx="12" cy="15.5" r="6.2" fill="#0e7490"/><path d="M12 11.5 L12.999 14.125 L15.804 14.264 L13.617 16.025 L14.351 18.736 L12 17.2 L9.649 18.736 L10.383 16.025 L8.196 14.264 L11.001 14.125 Z" fill="#fff"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="medal" viewBox="0 0 24 24"><polygon points="8,3 11,3 12.6,11 9.2,12" fill="#9db4d3"/><polygon points="16,3 13,3 11.4,11 14.8,12" fill="#9db4d3"/><circle cx="12" cy="15.5" r="6.2" fill="#16304f"/><path d="M12 11.5 L12.999 14.125 L15.804 14.264 L13.617 16.025 L14.351 18.736 L12 17.2 L9.649 18.736 L10.383 16.025 L8.196 14.264 L11.001 14.125 Z" fill="#fff"/></symbol></svg>
 
 <main><div class="wrap cv">
 
@@ -71,7 +71,7 @@
   </div>
 
   <h2>Summary</h2>
-  <p class="cv-summary">I design, tune and implement controllers that make precision machines settle faster and move more accurately: learned feedforward, auto-tuned feedback, active damping and disturbance compensation. I work from dynamic modeling and system identification through to real-time implementation, and I validate every method on real hardware. First author of eleven papers, including three journal articles (CIRP Annals, CIRP JMST, ASME JMSE), co-inventor on a pending patent with an industrial partner, and first place among nine teams in the 2025 ASPE Student Challenge.</p>
+  <p class="cv-summary">I design, tune and implement controllers that make precision machines settle faster and move more accurately: learned feedforward, auto-tuned feedback, active damping and disturbance compensation. I work from dynamic modeling and system identification through to real-time implementation, and I validate every method on real hardware. First author of eleven papers, including three journal articles (CIRP Annals, CIRP JMST, ASME JMSE), with two more manuscripts under review, co-inventor on a pending U.S. patent application with Mitsubishi Electric, and first place among nine teams in the 2025 ASPE Student Challenge.</p>
 
   <h2>Selected results</h2>
   <div class="res-groups">
@@ -86,7 +86,7 @@
         </div>
         <div class="stat">
           <span class="stat-num">90%</span>
-          <span class="stat-desc">lower overshoot error</span>
+          <span class="stat-desc">lower peak-to-peak error</span>
           <span class="stat-sub">35 &rarr; 3.5 µm, with learned feedforward</span>
         </div>
         <div class="stat">
@@ -97,7 +97,7 @@
       </div>
     </div>
 
-    <div class="res-group res-2">
+    <div class="res-group res-3">
       <p class="res-title">Feedforward and disturbance rejection <span>on 3-axis CNC machines</span></p>
       <div class="stats">
         <div class="stat">
@@ -109,6 +109,11 @@
           <span class="stat-num">86%</span>
           <span class="stat-desc">lower peak cutting-force variation</span>
           <span class="stat-sub">101 &rarr; 14 N, eccentricity cancellation</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">96%</span>
+          <span class="stat-desc">lower spindle speed ripple</span>
+          <span class="stat-sub">11.8 &rarr; 0.47 rpm, harmonic cancellation</span>
         </div>
       </div>
     </div>
@@ -132,7 +137,7 @@
         <ul>
           <li><a href="/projects/inertial-damper-control.html"><strong>Active vibration damping for fast positioning:</strong></a> Designed feedback and feedforward controllers that suppress residual vibration after rapid moves on a feed-drive testbed, each tuned from measured data within the stroke and force limits.
             <ul>
-              <li><strong>Learned feedforward:</strong> Cut the settling time to ±2 µm by 98% (29.7 to 0.6 ms) and the overshoot error by 90% (35 to 3.5 µm) versus the auto-tuned feedback alone, by adding a feedforward force learned with iterative learning control over about 10 runs.</li>
+              <li><strong>Learned feedforward:</strong> Cut the settling time to ±2 µm by 98% (29.7 to 0.6 ms) and the peak-to-peak error by 90% (35 to 3.5 µm) versus the auto-tuned feedback alone, by adding a feedforward force learned with iterative learning control over about 10 runs.</li>
               <li><strong>Auto-tuned feedback:</strong> Formulated the tuning of direct velocity feedback control as a constrained quadratic program that selects the passband and gain across frequencies automatically: 70% less actuator stroke and up to 28% faster settling than conventional feedback control.</li>
             </ul>
           </li>
@@ -142,6 +147,7 @@
         <p class="cv-sub">Disturbance rejection and optimization in machining <span>on a 3-axis CNC machine tool</span></p>
         <ul>
           <li><a href="/projects/tool-eccentricity-compensation.html"><strong>Spindle-synchronous disturbance rejection (tool eccentricity cancellation):</strong></a> Cancelled the effect of tool runout with a micro-circular trajectory, synchronized with the spindle, in the 5 kHz position loop of the X and Y feed drives, tuned online by convex optimization in 2 to 3 updates (10 to 15 spindle revolutions): 86% lower peak cutting-force variation (101 to 14 N). Patent pending.</li>
+          <li><a href="/projects/spindle-speed-ripple-compensation.html"><strong>Harmonic disturbance cancellation in the spindle drive (spindle speed ripple compensation):</strong></a> Developed an adaptive feedforward compensator that cancels the speed ripple caused by the cutting torque in low-speed milling, through the CNC's spindle-override input and from the measured spindle speed alone, tuned online in about 15 spindle revolutions: 96% lower ripple at the tooth-passing frequency (11.8 to 0.47 rpm) and 92% lower spindle angle error.</li>
           <li><a href="/projects/spindle-speed-optimization.html"><strong>Adaptive spindle speed control for process stabilization (spindle speed optimization for chatter mitigation):</strong></a> Built a model-free extremum-seeking controller that optimizes the spindle speed from accelerometer feedback through the CNC's spindle-override input: 85% lower RMS vibration (131 to 20 m/s²), and 57 to 66% lower than a conventional chatter mitigation strategy.</li>
           <li><a href="/projects/chatter-detection.html"><strong>Real-time instability detection (chatter detection):</strong></a> Developed two lightweight detectors (spectral power ratio and recursive PCA) that separate chatter from forced vibration and flag its onset with a single threshold.</li>
         </ul>
@@ -169,8 +175,16 @@
       </div>
 
       <h2>Publications</h2>
-      <p class="cv-note">Three journal articles and eight conference papers, all as first author.</p>
+      <p class="cv-note">Three journal articles and eight conference papers, with two more manuscripts under review, all as first author.</p>
       <ul class="papers">
+        <li>
+          <strong>Data-driven control of active inertial dampers for trajectory-induced vibration suppression</strong>
+          <span>Under review</span>
+        </li>
+        <li>
+          <strong>Data-driven feedforward harmonic cancellation of spindle speed ripple in low-speed milling</strong>
+          <span>Under review</span>
+        </li>
         <li>
           <a href="https://asmedigitalcollection.asme.org/manufacturingscience/article/doi/10.1115/1.4071096/1230526/Data-driven-Adaptive-Compensation-of-Tool-Runout" target="_blank" rel="noopener">Data-driven adaptive compensation of tool runout in milling via machine tool feed drives</a>
           <span>ASME Journal of Manufacturing Science and Engineering, 2026</span>
@@ -188,7 +202,7 @@
 
       <h2>Patents &amp; Service</h2>
       <ul>
-        <li>Control Device, Machine Tool System, and Method for Controlling Machine Tool. Sencer, Bahtiyar, Bozcu. Patent application pending (2025).</li>
+        <li>Control Device, Machine Tool System, and Method for Controlling Machine Tool. Ikeda, Takahei, Sencer, Bahtiyar, Bozcu. U.S. Patent Application Publication US 2026/0316209 A1 (2026), pending. Assignees: Mitsubishi Electric Corp. and Oregon State University.</li>
         <li>Journal reviewer for the ASME Journal of Manufacturing Science and Engineering and <a href="https://www.sciencedirect.com/journal/measurement" target="_blank" rel="noopener">Measurement</a> (Elsevier).</li>
       </ul>
 
@@ -308,7 +322,7 @@
 
         <div class="rec rec-static">
           <svg class="medal" aria-hidden="true"><use href="#medal"/></svg>
-          <span>Co-inventor on a pending patent for machine-tool control, filed with an industrial partner (2025)</span>
+          <span>Co-inventor on a pending U.S. patent application for machine-tool control with Mitsubishi Electric (US 2026/0316209 A1)</span>
         </div>
 
         <div class="rec rec-static">

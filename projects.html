@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects, Kaan Bahtiyar</title>
-<meta name="description" content="Research projects by Kaan Bahtiyar on precision motion control and machining process control: active damper control, cross-axis vibration compensation, adaptive spindle speed control, tool runout compensation and real-time chatter detection.">
+<meta name="description" content="Research projects by Kaan Bahtiyar on precision motion control and machining process control: active damper control, cross-axis vibration compensation, adaptive spindle speed control, tool runout compensation, spindle speed ripple compensation and real-time chatter detection.">
 <meta property="og:title" content="Projects, Kaan Bahtiyar">
-<meta property="og:description" content="Research projects by Kaan Bahtiyar on precision motion control and machining process control: active damper control, cross-axis vibration compensation, adaptive spindle speed control, tool runout compensation and real-time chatter detection.">
+<meta property="og:description" content="Research projects by Kaan Bahtiyar on precision motion control and machining process control: active damper control, cross-axis vibration compensation, adaptive spindle speed control, tool runout compensation, spindle speed ripple compensation and real-time chatter detection.">
 <meta property="og:image" content="/images/profilekaan.png">
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="icon" href="/images/favicon.ico">
-<link rel="stylesheet" href="/assets/style.css?v=20261030">
+<link rel="stylesheet" href="/assets/style.css?v=20261228">
 </head>
 <body class="page-wide">
 
@@ -32,6 +32,8 @@
     <h1>Projects</h1>
     <p class="proj-lede">My research covers two themes: trajectory-induced vibrations in precision motion systems, and process-induced disturbances in machining. Select a project for its method, results and publications.</p>
   </header>
+
+  <p class="idea"><strong>Idea:</strong> The same vibration repeats in <em>every trial</em> and <em>every spindle revolution</em>, so the machine can learn from it.</p>
 
   <div class="theme">
 
@@ -56,32 +58,33 @@
           <div class="half">
             <div class="body">
               <h4>Auto-tuned feedback</h4>
-              <p>The velocity-feedback law tunes itself from the measured vibration response by solving a constrained quadratic program each time the machine repeats a task.</p>
+              <p>The velocity-feedback controller selects its own frequency bands and gains from the measured vibration, by solving a constrained quadratic program each time the machine repeats a task.</p>
               <div class="tags">
                 <span class="method">Model-based iterative feedback tuning (IFT)</span>
-                <span>In preparation</span>
+                <span>Paper under review</span>
               </div>
             </div>
             <div class="result-line">
               <span class="rnum">70%</span>
-              <span class="rdesc">less damper stroke (smaller damper)</span>
-              <span class="rsub">up to 28% faster settling to ±2 µm</span>
+              <span class="rdesc">less damper stroke</span>
+              <span class="rsub">up to 28% faster settling to ±2 µm than conventional tuning</span>
             </div>
           </div>
 
           <div class="half">
             <div class="body">
               <h4>Learned feedforward</h4>
-              <p>The feedforward control signal is tuned iteratively to suppress the residual vibration that feedback alone cannot remove.</p>
+              <p>A feedforward force is learned over repeated runs and moves the damper ahead of time, to cancel the first swing that feedback alone cannot remove.</p>
               <div class="tags">
                 <span class="method">Iterative learning control (ILC)</span>
                 <span>CIRP Annals</span>
+                <span>Paper under review</span>
               </div>
             </div>
             <div class="result-line">
               <span class="rnum">90%</span>
-              <span class="rdesc">lower overshoot than feedback alone</span>
-              <span class="rsub">35 &rarr; 3.5 µm · 98% faster settling to ±2 µm (29.7 &rarr; 0.6 ms)</span>
+              <span class="rdesc">lower peak-to-peak error</span>
+              <span class="rsub">35 &rarr; 3.5 µm, and 98% faster settling than feedback alone</span>
             </div>
           </div>
 
@@ -178,8 +181,8 @@
           <p class="kicker">Chatter detection in milling</p>
           <p>Lightweight algorithms flag chatter onset from the vibration signal in real time, and are light enough to run on embedded hardware.</p>
           <div class="tags">
-            <span class="method">Spectral Analysis</span>
-            <span class="method">Principal Component Analysis (PCA)</span>
+            <span class="method">Spectral analysis</span>
+            <span class="method">Principal component analysis (PCA)</span>
             <span>Manufacturing Letters</span>
           </div>
         </div>
@@ -190,24 +193,27 @@
         </div>
       </a>
 
-      <div class="card no-link">
+      <a class="card" href="/projects/spindle-speed-ripple-compensation.html">
 
-        <div class="card-media soon">
-          Video coming soon
+        <div class="card-media">
+          <video data-inview src="/assets/video/card_ripple.mp4" poster="/assets/video/card_ripple.jpg" loop muted playsinline preload="metadata" aria-label="Animation of spindle speed ripple compensation: with compensation off, the cutting torque of each tooth makes the spindle speed fluctuate; with compensation on, a command through the spindle override cancels the ripple."></video>
         </div>
 
         <div class="body">
           <h3>Harmonic disturbance cancellation in the spindle drive</h3>
-          <p class="kicker">Spindle speed ripple compensation</p>
-          <p>Sinusoidal speed commands at the tooth-passing frequency and its harmonics cancel the speed ripple caused by cutting torque.</p>
+          <p class="kicker">Spindle speed ripple compensation through the spindle override</p>
+          <p>Sinusoidal speed commands cancel the speed ripple that the cutting torque causes in low-speed milling, and are tuned online from the measured spindle speed.</p>
           <div class="tags">
-            <span>Manuscript in preparation</span>
+            <span class="method">Adaptive feedforward control</span>
+            <span>Paper under review</span>
           </div>
         </div>
         <div class="result-line">
-          <span class="rdesc pending">Results coming soon</span>
+          <span class="rnum">96%</span>
+          <span class="rdesc">lower spindle speed ripple</span>
+          <span class="rsub">11.8 &rarr; 0.47 rpm at the tooth-passing frequency</span>
         </div>
-      </div>
+      </a>
 
     </div>
   </div>
